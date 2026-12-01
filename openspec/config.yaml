@@ -1,0 +1,11 @@
+schema: spec-driven
+
+context: |
+  Produto: site institucional e portfólio da paisagista Jéssica Sobreiro,
+  com localização pública confirmada em Saudades, Santa Catarina.
+  Stack: Next.js 16 App Router, React 19, TypeScript estrito e CSS nativo.
+  Catálogo e conteúdo editorial são versionados no repositório.
+  Preserve Server Components por padrão, português do Brasil e acessibilidade
+  WCAG 2.2 AA. Regras do catálogo: docs/PROJECTS-CONTENT.md.
+  Não invente domínio, endereço, horário, área de atendimento, credenciais ou
+  fatos editoriais. Consulte docs/PROJECT-CURRENT-STATE.md antes de planejar.
