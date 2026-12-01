@@ -1,171 +1,117 @@
-# 🌿 Sobreiro Paisagismo
+# Sobreiro Paisagismo
 
-**Website institucional e portfólio digital desenvolvido para a Sobreiro Paisagismo.**
+Site institucional e portfólio digital de Jéssica Sobreiro, paisagista em
+Saudades, Santa Catarina. O site apresenta a marca, serviços, projetos e canais
+de contato.
 
-Uma experiência visual pensada para apresentar projetos paisagísticos, fortalecer a identidade da marca e transformar o site em um novo canal de contato com potenciais clientes.
+## Estado atual
 
----
+- Home com apresentação, serviços, projetos em destaque, benefícios e contato.
+- Páginas `/sobre` e `/projetos`.
+- Detalhes em `/projetos/[slug]` para projetos publicados no catálogo.
+- Página 404 global e 404 para detalhes inexistentes ou em rascunho.
+- Metadados por página, canonical, Open Graph e Twitter Cards.
+- `robots.txt` e sitemap gerados pelo App Router; o sitemap acompanha os projetos
+  publicados no catálogo.
 
-## Sobre o projeto
+O panorama da arquitetura, dos dados editoriais, das URLs e da configuração de
+SEO está em [`docs/PROJECT-CURRENT-STATE.md`](docs/PROJECT-CURRENT-STATE.md).
 
-O **Sobreiro Paisagismo** é um website desenvolvido para apresentar de forma elegante e objetiva o trabalho da marca, seus projetos, serviços e identidade.
+## Stack
 
-O projeto busca traduzir para o ambiente digital a proposta visual da Sobreiro: uma estética sofisticada, orgânica e atemporal, valorizando fotografia, natureza, arquitetura e paisagismo.
-
-Além de funcionar como portfólio, o site foi pensado para facilitar o contato entre a Sobreiro e pessoas interessadas em desenvolver seus próprios espaços.
-
-### Objetivos
-
-- Apresentar a identidade e o posicionamento da Sobreiro Paisagismo
-- Criar um portfólio visual para os projetos realizados
-- Apresentar os principais serviços oferecidos
-- Comunicar o valor de um projeto profissional de paisagismo
-- Criar uma jornada simples até o contato e solicitação de orçamento
-- Garantir uma experiência responsiva em diferentes dispositivos
-
----
-
-## Identidade visual
-
-A interface segue a identidade desenvolvida para a marca, combinando:
-
-- tons escuros e naturais;
-- verde profundo;
-- branco e tons neutros;
-- detalhes dourados;
-- tipografia elegante;
-- fotografias como elemento central da composição;
-- transparências e elementos inspirados em glassmorphism.
-
-A proposta visual procura transmitir **sofisticação, natureza, exclusividade e tranquilidade**.
-
----
-
-## Experiência
-
-A experiência do site está sendo estruturada em torno das principais informações que um potencial cliente precisa conhecer sobre o estúdio:
-
-### Início
-
-Apresentação da Sobreiro através de uma composição visual de alto impacto e uma introdução à proposta da marca.
-
-### Projetos
-
-Portfólio destinado a destacar trabalhos e diferentes aplicações do paisagismo.
-
-### Serviços
-
-Apresentação das soluções oferecidas pela Sobreiro Paisagismo.
-
-### Sobre
-
-Espaço dedicado à história, abordagem e identidade do estúdio.
-
-### Por que investir em paisagismo?
-
-Conteúdo pensado para explicar como um projeto paisagístico pode transformar a relação entre arquitetura, natureza e bem-estar.
-
-### Contato
-
-Chamada direta para transformar o interesse pelo trabalho em uma conversa sobre um novo projeto.
-
----
-
-## Tecnologias
-
-| Tecnologia | Utilização |
+| Tecnologia | Versão/configuração |
 | --- | --- |
-| Next.js | Framework da aplicação |
-| React | Construção da interface |
-| TypeScript | Desenvolvimento tipado |
-| CSS | Estilização e identidade visual |
-| ESLint | Padronização e qualidade do código |
+| Node.js | `>=24.0.0 <25` |
+| npm | `>=11.0.0 <12` |
+| Next.js | `16.3.4`, App Router |
+| React / React DOM | `19.2.7` |
+| TypeScript | `6.0.3`, modo estrito |
+| Estilos | CSS nativo e custom properties |
+| Testes | Jest 30, React Testing Library e `userEvent` |
+| Lint | ESLint 9 com configuração flat |
 
----
-
-## Estrutura atual
-
-```text
-sobreiro-paisagismo/
-├── app/
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx
-├── next.config.mjs
-├── package.json
-├── tsconfig.json
-└── README.md
-```
-
-O projeto utiliza o **App Router do Next.js**, mantendo a estrutura inicial simples enquanto os componentes e seções do site são evoluídos.
-
----
-
-## Executando localmente
-
-### Pré-requisitos
-
-- Node.js 24.20.0 LTS (a versão do projeto está fixada em `.nvmrc`)
-- npm 11
-- Git
-
-Clone o projeto:
+## Configuração e execução
 
 ```bash
-git clone https://github.com/Alvarenga-Dev/sobreiro-paisagismo.git
-cd sobreiro-paisagismo
-```
-
-Instale as dependências exatamente como registradas no lockfile:
-
-```bash
-nvm use
 npm ci
-```
-
-Por segurança, scripts de ciclo de vida de dependências ficam desabilitados no
-`.npmrc`. Qualquer exceção deve ser revisada e aprovada explicitamente.
-
-Inicie o ambiente de desenvolvimento:
-
-```bash
 npm run dev
 ```
 
-A aplicação poderá ser acessada em:
+O servidor local fica em `http://localhost:3000`.
 
-```text
-http://localhost:3000
-```
-
-### Comandos
+Para executar a versão de produção localmente:
 
 ```bash
-npm run dev
 npm run build
 npm run start
-npm run lint
-npm test
-npx tsc --noEmit
-npm audit
 ```
 
----
+### Validação
 
-## Status
+```bash
+npx tsc --noEmit
+npm run lint
+npm test -- --runInBand
+npm run build
+```
 
-🚧 **Em desenvolvimento**
+`npm run lint` usa ESLint CLI; `next lint` não é usado pelo Next.js 16.
 
-O projeto está sendo desenvolvido de forma incremental, partindo da identidade visual e da experiência definida para a Sobreiro Paisagismo.
+## Estrutura principal
 
----
+```text
+app/
+├── _components/       # componentes compartilhados entre rotas
+├── _content/          # dados editoriais e adaptador do portfólio
+├── _home/             # conteúdo e seções da Home
+├── _seo/              # resolução da origem canônica
+├── projetos/          # catálogo e detalhes dos projetos
+├── sobre/             # página Sobre
+├── robots.ts          # geração de robots.txt
+└── sitemap.ts         # geração de sitemap.xml
+images/portfolio/      # catálogos-fonte dos projetos
+public/images/         # imagens servidas pelo site
+docs/                  # documentação de produto e desenvolvimento
+```
+
+## URL canônica em produção
+
+Defina `NEXT_PUBLIC_SITE_URL` no ambiente de produção, incluindo protocolo e
+domínio canônico, por exemplo `https://www.exemplo.com.br`. Em Vercel, o código
+também reconhece `VERCEL_PROJECT_PRODUCTION_URL`. Sem essas configurações, os
+metadados, o robots e o sitemap usam a origem da requisição atual; essa opção é
+útil em desenvolvimento, mas a produção deve fixar o domínio oficial para
+consolidar aliases e evitar URLs de preview.
+
+Não há endereço de rua ou horário de atendimento configurados. Não os invente
+em metadados ou dados estruturados.
+
+## Catálogo e mídia
+
+- [`images/portfolio/catalog.json`](images/portfolio/catalog.json) é a fonte dos
+  projetos, categorias, resumos, publicação e imagens.
+- [`images/portfolio/home-catalog.json`](images/portfolio/home-catalog.json)
+  seleciona os destaques da Home.
+- `app/_content/portfolioCatalog.ts` valida os catálogos e deriva os dados
+  usados pelas rotas.
+- As mídias públicas ficam em `public/images/portfolio/`.
+
+Consulte [`docs/PROJECTS-CONTENT.md`](docs/PROJECTS-CONTENT.md) para regras de
+publicação e pendências editoriais.
+
+## Documentação
+
+- [`AGENTS.MD`](AGENTS.MD): contexto e regras compactas para agentes.
+- [`docs/CODING-PATTERNS.md`](docs/CODING-PATTERNS.md): convenções de código.
+- [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md): componentes, tokens e
+  comportamento de interface.
+- [`docs/PROJECT-CURRENT-STATE.md`](docs/PROJECT-CURRENT-STATE.md): fonte de
+  verdade do estado implementado.
+- `docs/UI-MAP-*.md`: registros de referências visuais e decisões de interface;
+  consulte o aviso de estado em cada mapa antes de tratá-lo como contrato atual.
+- `openspec/changes/archive/`: histórico das mudanças OpenSpec concluídas ou
+  arquivadas com pendências preservadas.
 
 ## Desenvolvimento
 
-Projeto desenvolvido por **[Lucas Alvarenga](https://alvarenga.dev/)**.
-
-Para conhecer outros projetos e trabalhos de desenvolvimento:
-
-**[alvarenga.dev](https://alvarenga.dev/)**
-
----
+Projeto desenvolvido por [Lucas Alvarenga](https://alvarenga.dev/).

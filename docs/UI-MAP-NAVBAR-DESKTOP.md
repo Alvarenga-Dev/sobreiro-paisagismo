@@ -1,5 +1,11 @@
 # UI Map — Navbar desktop da Sobreiro Paisagismo
 
+> Registro da referência visual e das decisões de implementação. A Navbar
+> persistente está no shell global; o CTA de WhatsApp está configurado em
+> `app/_content/siteContent.ts`. Consulte [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)
+> e o código atual antes de usar os estados antigos deste mapa como descrição
+> do produto.
+
 ## Objetivo
 
 Transformar a captura desktop anexada em um contrato visual, estrutural e de
@@ -66,9 +72,9 @@ independentes. A segunda foi confirmada pelo produto em 09/09/2026:
 - Ocultação, compactação ou animação da Navbar dependente de scroll.
 - Transições entre parâmetros que não trocam a página, como filtros do catálogo.
 
-## Estado atual versus estado-alvo
+## Estado registrado no planejamento versus estado-alvo
 
-| Aspecto | Repositório atual | Estado-alvo deste mapa |
+| Aspecto | Repositório observado no planejamento | Estado-alvo deste mapa |
 | --- | --- | --- |
 | Propriedade da Navbar | Cada rota instancia `SiteFrame` e fornece seu próprio `SiteHeader` | O layout global instancia uma única Navbar persistente |
 | Troca de rota | `RouteTransition` envolve todos os `children` do `body`; header e página desaparecem juntos | A fronteira de transição envolve somente o conteúdo da rota |
@@ -138,7 +144,7 @@ RootLayout
 | N03 | Marca | Identificar e levar ao Início | Feedback curto em hover/foco; não sai com a página | `BrandLockup` existe | Tornar o lockup um link global para `/` sem duplicar marcação |
 | N04 | Navegação primária | Expor destinos principais | Links mudam cor; indicador ativo se desloca | Conteúdo existe no menu mobile, não como lista desktop | Criar `DesktopNavigation` derivado da mesma fonte global de itens |
 | N05 | Item ativo | Comunicar localização atual | Traço oliva desliza ou redimensiona até o novo item | Não existe no desktop | Derivar de `usePathname`, aplicar `aria-current` e animar apenas transform/escala quando possível |
-| N06 | CTA WhatsApp | Converter contato prioritário | Cor, borda e ícone respondem a hover/press; não some na troca | `ContactButton` existe; WhatsApp está indisponível no conteúdo atual | Reusar `ButtonLink`/`ContactButton` após configurar destino real |
+| N06 | CTA WhatsApp | Converter contato prioritário | Cor, borda e ícone respondem a hover/press; não some na troca | CTA usa a configuração global de WhatsApp, validada como destino externo | Preservar o destino global configurado e os fallbacks tipados |
 | N07 | Viewport da rota | Hospedar somente o conteúdo mutável | Faz saída e entrada coordenadas | `RouteTransition` envolve Navbar e página juntas | Reposicionar a fronteira de transição abaixo da Navbar |
 | N08 | Clearance superior | Impedir que a Navbar cubra título ou controles do hero | Sem animação independente | Cada hero hoje compensa o header flutuante | Centralizar a regra no shell por token compartilhado; permitir ajuste local apenas quando comprovado |
 | N09 | Navegação mobile | Substituir a lista desktop em larguras menores | Transição própria do menu | `MobileNavigation` existe | Alternar por breakpoint sem montar duas landmarks navegáveis simultaneamente |

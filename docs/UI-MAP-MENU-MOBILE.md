@@ -1,5 +1,11 @@
 # UI Map — Menu hambúrguer mobile da Sobreiro Paisagismo
 
+> Registro da referência visual e das decisões de implementação. O menu atual
+> existe em `app/_components/MobileMenu.tsx`; WhatsApp está configurado e o
+> telefone convencional permanece indisponível. Consulte o código e
+> [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) para contratos atuais; este mapa preserva
+> a captura original e as inferências feitas naquele planejamento.
+
 ## Objetivo
 
 Transformar o print do menu aberto em um contrato visual e comportamental orientado à implementação, restrito à navegação mobile. O mapa relaciona cada região aos componentes compartilhados existentes em `app/_components/` e explicita quais extensões ainda são necessárias no Design System.
@@ -10,7 +16,9 @@ Transformar o print do menu aberto em um contrato visual e comportamental orient
 - As dimensões do arquivo não representam necessariamente pixels CSS; densidade, largura real do viewport e safe areas não foram informadas.
 - Evidência direta: painel lateral ancorado à direita, fundo da página escurecido, controle de fechar, marca, cinco destinos de navegação, duas ações de contato, divisores e conteúdo institucional decorativo.
 - Inferência: estado fechado, animação de entrada e saída, bloqueio de scroll, comportamento de foco, fechamento por `Escape` ou pelo backdrop e adaptação a alturas menores.
-- O conteúdo visível do print é referência editorial. Destinos reais, número de telefone e URL do WhatsApp continuam dependentes de configuração.
+- O conteúdo visível do print é referência editorial. O estado de contato atual
+  é mantido em `app/_content/siteContent.ts`: WhatsApp configurado e telefone
+  indisponível.
 
 ## Leitura de escopo
 
@@ -31,9 +39,9 @@ Transformar o print do menu aberto em um contrato visual e comportamental orient
 - Definição final de URLs, número de telefone, arquivos oficiais de marca e ilustração botânica.
 - Novas páginas para destinos que ainda não existem no App Router.
 
-## Estado atual versus estado-alvo
+## Estado registrado no planejamento versus estado-alvo
 
-| Aspecto | Repositório atual | Estado-alvo deste mapa |
+| Aspecto | Repositório observado no planejamento | Estado-alvo deste mapa |
 | --- | --- | --- |
 | Gatilho | `MenuTrigger` controlado existe, mas o `SiteHeader` o renderiza desabilitado | Gatilho habilitado somente no mobile, associado ao painel por `aria-controls` |
 | Painel | Não existe | Navegação modal lateral com conteúdo tipado |

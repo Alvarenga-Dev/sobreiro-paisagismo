@@ -2,6 +2,12 @@
 
 **Sobreiro Paisagismo · Proposta para revisão · 8 de novembro de 2026**
 
+> Registro do briefing e do plano de implementação, não retrato completo do
+> código atual. Home, Sobre, catálogo e páginas de projeto estão implementados.
+> Para o estado vigente, consulte [PROJECT-CURRENT-STATE.md](PROJECT-CURRENT-STATE.md)
+> e [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Verificações de incorporação e
+> compatibilidade do vídeo que aparecem como pendentes permanecem pendentes.
+
 O site já tem Home, Sobre, catálogo de projetos e páginas de detalhe. Esta proposta atualiza a Home e reaproveita a estrutura da página Sobre para apresentar Jéssica, explicar sua abordagem e oferecer o vídeo na própria página.
 
 ## 1. Requisitos e origem

@@ -1,9 +1,10 @@
 # Design System — Sobreiro Paisagismo
 
-Este documento descreve o sistema implementado pela mudança
-`build-home-component-design-system`. A Home é a composição de referência. O
-sistema usa CSS nativo global, Server Components por padrão e fronteiras cliente
-pequenas para navegação, transição de rota e carrossel.
+Este documento descreve o Design System presente no código em 9 de novembro de
+2026. A Home é a composição de referência. O sistema usa CSS nativo global,
+Server Components por padrão e fronteiras cliente pequenas para navegação,
+transição de rota e carrossel. O resumo geral de rotas e SEO está em
+[`PROJECT-CURRENT-STATE.md`](PROJECT-CURRENT-STATE.md).
 
 ## 1. Direção visual
 
@@ -157,7 +158,8 @@ Use `ButtonLink` para navegação. Ações que só alteram estado de interface u
 | `SiteFrame` | slots `children` e `footer`; variante `inset` ou `fullBleed`. | Frame da rota sem possuir navegação global. | Fornece um único `main#conteudo-principal` focalizável e o rodapé da rota. | Ocupa toda a largura e ao menos a altura do viewport sem criar overflow horizontal. |
 | `SiteHeader` | `navigation`, `mobileMenu` e `whatsapp`, todos com defaults globais. | Cápsula flutuante escura; marca, lista desktop, CTA condicional e menu mobile. | Landmark `banner`; marca volta ao Início; a navegação se chama “Navegação principal”; exatamente um destino conhecido usa `aria-current=page`. | Lista desktop a partir de `64rem`; gatilho mobile abaixo; CTA só aparece no desktop quando uma URL HTTPS oficial do WhatsApp é válida. |
 | `DesktopNavigation` | coleção readonly de cinco `NavigationItem`. | Texto ativo e indicador oliva único medido por transform/largura; hover, pressed e foco. | Lista de links nativos; rota/hash atual é semântico imediatamente, independentemente do movimento visual. | Só participa da apresentação a partir de `64rem`; primeira medida e movimento reduzido não interpolam. |
-| `RouteTransition` | slots persistente `header` e mutável `children`. | Fases visible, leaving e entering somente no viewport da rota. | Skip link precede a marca; viewport oculto recebe `inert`/`aria-hidden`; após navegação controlada, restaura a interação antes de focar o `main`. | Navbar permanece fixa no topo e não remonta; movimento reduzido navega sem espera artificial. |
+| `RouteTransition` | slots persistente `header` e mutável `children`. | A navegação começa no clique. O viewport anima a saída enquanto o destino responde e a entrada após a troca. O primeiro acesso apresenta o conteúdo sem animação de entrada. | Skip link precede a marca; viewport oculto recebe `inert`/`aria-hidden`; após navegação controlada, restaura a interação antes de focar o `main`. | Navbar permanece fixa e interativa durante o carregamento. |
+| `routeLoading` | Feedback dentro de `RouteTransition`. | Superfície escura abaixo da navbar após 120 ms de espera pelo destino. | Região `status` anuncia “Carregando página…” sem mover o foco. | Indicador estático com movimento reduzido. |
 | `FooterNavGroup` | `label`, `links`, `index`. | links com hover/focus. | Cada grupo é `nav` com heading exclusivo; links são lista. | Coluna da grade compacta. |
 | `SocialLinks` | lista de `label`, `href`, `icon`. | ícones em alvos circulares. | `nav` distinguível; cada link tem nome completo. | Mantém alvos de 44 px. |
 | `LegalBar` | copyright, crédito e destino. | links discretos. | Texto e link nativos na última ordem de leitura. | Uma coluna no estreito e duas a partir de 640 px. |
@@ -170,7 +172,7 @@ Use `ButtonLink` para navegação. Ações que só alteram estado de interface u
 
 | Componente | API e composição | Comportamento / estados | Teclado e leitor de tela | Responsividade e tokens |
 | --- | --- | --- | --- | --- |
-| `HeroSection` | `content`; compõe backdrop e conteúdo. | Imagem prioritária, overlays horizontal/vertical. | `section` ligada ao único `h1`; mídia é decorativa porque a mensagem textual cobre sua função. | Conteúdo determina altura com mínimo editorial; overlay fica mais concentrado à esquerda em telas amplas. |
+| `HeroSection` | `content`; compõe backdrop e conteúdo. | Imagem prioritária, overlays horizontal/vertical. | `section` ligada ao único `h1`; mídia é decorativa porque a mensagem textual cobre sua função. | Home, Sobre e Projetos usam `--hero-min-height`; a altura cresce quando necessário para acomodar o conteúdo. |
 | `HeroBackdrop` | Slot privado de mídia substituível. | `next/image`, `fill`, `priority`, recorte configurável. | `alt=""` e `aria-hidden`. | `sizes` cobre mobile e shell amplo. |
 | `HeroContent` | Slot privado de título, copy e ações. | Sem estado próprio. | Ordem: eyebrow, `h1`, corpo, ações. | Largura de leitura e ações quebráveis. |
 | `BenefitCard` | `benefit` tipado. | Ícone, título e descrição. | Cada item é `li`; ícone decorativo. | Superfície com altura mínima interna; texto pode crescer. |
@@ -272,13 +274,13 @@ enquanto superfícies e mídias podem alcançar as bordas do viewport.
 | Item provisório | Estado atual | Ponto de substituição sem alterar API |
 | --- | --- | --- |
 | Logo, emblema e ornamentos | Navbar, menu mobile e footer usam a flor oficial oliva; `ContactBanner` usa a versão neutra clara como marca-d'água | Migrar os consumidores restantes de forma explícita, mantendo caixa, proporção e rótulos. |
-| Fontes | Georgia + pilha sans do sistema | Alterar `--font-display` e `--font-body` ou integrar fonte aprovada no layout. |
+| Fontes | Georgia para display, pilha sans para corpo e Allura local para lettering | Alterar os tokens funcionais em `app/globals.css` e preservar a fonte Allura em `public/fonts/allura/` enquanto estiver em uso. |
 | Hero e projetos | Fotografias locais da Sobreiro Paisagismo | Trocar `src`, `alt`, `position` e dimensões nos módulos de conteúdo, mantendo os ativos em `public/images/portfolio`. |
-| Destino de contato | `mailto:contato@sobreiro.com.br` | Alterar `siteContent.contact`; consumidores globais recebem o destino por props. |
-| WhatsApp da Navbar | Indisponível | Configurar `siteContent.mobileMenu.contacts.whatsapp` com URL HTTPS oficial; a área aparece sem alterar a composição dos demais destinos. |
-| Projetos | 3 itens demonstrativos e destinos `#contato` | Trocar a lista local e os destinos, mantendo `ProjectCardData`. |
-| Instagram | Destino genérico | Substituir em `homeContent.footer.socialLinks`. |
-| Texto e autoria | Conteúdo editorial provisório | Substituir objetos locais sem mudar componentes. |
+| Destino de contato | `mailto:sobreiropaisagismo@gmail.com` | Alterar `siteContent.contact`; consumidores globais recebem o destino por props. |
+| WhatsApp da Navbar | Configurado em `siteContent.mobileMenu.contacts.whatsapp` | Atualizar somente com URL oficial confirmada e manter fallback de contato. |
+| Projetos | Nove projetos em sete categorias no catálogo versionado | Atualizar `images/portfolio/catalog.json` e os destaques em `home-catalog.json`; não duplicar dados em componentes. |
+| Redes sociais | Instagram, YouTube e WhatsApp em `siteContent.ts` | Manter destinos oficiais junto do conteúdo global e revisar quando a marca os alterar. |
+| Texto e autoria | Conteúdo editorial em português e atribuído à Sobreiro | Alterar os módulos de conteúdo; validar novos fatos com a responsável antes da publicação. |
 
 As fotografias e renderizações atuais são ativos locais de projetos autorais de
 Jéssica Sobreiro, aprovados para exibição pública no site.
@@ -426,9 +428,10 @@ relações de contraste já auditadas: 7,40:1 para acento sobre escuro, 10,09:1 
 muted sobre escuro, 5,99:1 para acento sobre claro e 4,61:1 para muted sobre
 claro; o foco quente sobre escuro mede 12,79:1.
 
-TypeScript, 101 testes Jest, ESLint e o build de produção passaram; o Next.js
-classificou `/sobre` como rota estática. A revisão das Web Interface Guidelines
-vigentes em 10/09/2026 não encontrou divergências nos arquivos alterados.
+Na validação registrada em 10/09/2026, TypeScript, 101 testes Jest, ESLint e o
+build de produção passaram; naquele build, `/sobre` foi classificada como rota
+estática. Essa observação é histórica: a resolução atual do domínio em tempo de
+requisição faz as páginas serem renderizadas sob demanda.
 
 ## 9. Navegação mobile
 
@@ -518,8 +521,7 @@ projetos usam `h3` em artigos dentro de uma lista. A Navbar, o skip link e o rod
 permanecem no shell global. A frase botânica e os statements são texto real; o
 único glifo ornamental da introdução está oculto para tecnologia assistiva.
 
-Fontes editoriais, exceções visuais e evidências: [PROJECTS-CONTENT.md](PROJECTS-CONTENT.md)
-e [PROJECTS-VALIDATION.md](PROJECTS-VALIDATION.md).
+Fontes editoriais, exceções visuais e evidências: [PROJECTS-CONTENT.md](PROJECTS-CONTENT.md).
 
 ## Extensões do detalhe de Projeto
 
@@ -538,9 +540,9 @@ o contraste, active desloca o controle e focus-visible usa o foco da superfície
 escura. A ausência de `supportingAction` remove a segunda âncora do DOM.
 
 No detalhe, WhatsApp configurado produz a ação preenchida e e-mail produz a ação
-de contorno. WhatsApp indisponível produz somente o e-mail como ação principal,
-sem dois rótulos apontando para o mesmo `mailto:`. Consumidores anteriores mantêm
-a apresentação textual por default.
+de contorno. Se o WhatsApp deixar de estar configurado, somente o e-mail fica
+como ação principal, sem dois rótulos apontando para o mesmo `mailto:`.
+Consumidores anteriores mantêm a apresentação textual por default.
 
 ### Padrões locais da rota
 
