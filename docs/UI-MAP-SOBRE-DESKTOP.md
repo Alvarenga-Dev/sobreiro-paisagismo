@@ -1,5 +1,12 @@
 # UI Map — Página Sobre desktop da Sobreiro Paisagismo
 
+> Registro de screenshot e decisões de design. A página atual segue a ordem
+> hero → perfil da equipe → essência → vídeo → contato; a localização pública é
+> Saudades, SC. Para o estado atual, consulte
+> [PROJECT-CURRENT-STATE.md](PROJECT-CURRENT-STATE.md) e
+> [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). As análises abaixo preservam a referência
+> original e o estado observado durante seu planejamento.
+
 ## Objetivo
 
 Transformar o screenshot desktop anexado da página **Sobre** em um contrato visual
@@ -24,11 +31,10 @@ as diferenças entre a referência nova, o código atual e o OpenSpec já implem
 
 ## Relação com o produto, o OpenSpec e o código atual
 
-A rota `/sobre` já existe como Server Component e segue a sequência
-`hero → essência → perfil → contatos → rodapé`. A nova referência preserva essa
-narrativa, mas altera a composição desktop e alguns contratos editoriais.
+A rota `/sobre` é Server Component e atualmente segue a sequência
+`hero → perfil da equipe → essência → vídeo → contatos → rodapé`.
 
-| Aspecto | Estado atual | Alvo observado no screenshot desktop |
+| Aspecto | Estado registrado no planejamento | Alvo observado no screenshot desktop |
 | --- | --- | --- |
 | Propriedade da Navbar | `AboutPage` instancia `SiteHeader` por meio de `SiteFrame` | Navbar global flutuante, coerente com `docs/UI-MAP-NAVBAR-DESKTOP.md` |
 | Navegação desktop | Não existe lista horizontal; `MobileNavigation` é ocultada a partir de `40rem` | Marca, 5 links horizontais e CTA `Fale conosco` |
@@ -243,11 +249,11 @@ visual final seja definido pelo contrato global da Navbar.
 | Título | `Vamos transformar seu espaço juntos?`, com `seu espaço` em oliva |
 | Introdução | `Conte-nos sobre o seu projeto. Será um prazer ouvir suas ideias e encontrar a melhor solução para o seu espaço.` |
 | WhatsApp | `Fale no WhatsApp` / `Canal em atualização` / `Contato ainda não disponível.` |
-| E-mail | `Envie um e-mail` / `contato@sobreiro.com.br` |
+| E-mail | `Envie um e-mail` / `sobreiropaisagismo@gmail.com` |
 | Agenda | `Agende uma conversa` / `Atendimento personalizado` / `Agenda ainda não disponível.` |
 | Descrição da marca | `Projetos de paisagismo que conectam natureza, bem-estar e estilo de vida.` |
 | Navegação | `Início`, `Sobre`, `Projetos`, `Por que um projeto?`, `Contato` |
-| Contato | `contato@sobreiro.com.br`; `Rio de Janeiro, RJ` |
+| Contato | `sobreiropaisagismo@gmail.com`; Saudades, SC |
 | Legal | `© 2026 Sobreiro Paisagismo. Todos os direitos reservados.` |
 
 O crédito final está pequeno demais para transcrição confiável a partir do

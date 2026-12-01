@@ -24,7 +24,33 @@ interface ProjectDetailPageProps {
 
 export function projectDetailMetadata(project: PortfolioProject | undefined): Metadata {
   return project
-    ? { title: `${project.title} | Sobreiro Paisagismo`, description: project.summary }
+    ? {
+        title: `${project.title} | Sobreiro Paisagismo`,
+        description: project.summary,
+        alternates: { canonical: `/projetos/${encodeURIComponent(project.id)}` },
+        openGraph: {
+          type: "website",
+          locale: "pt_BR",
+          siteName: "Sobreiro Paisagismo",
+          title: `${project.title} | Sobreiro Paisagismo`,
+          description: project.summary,
+          url: `/projetos/${encodeURIComponent(project.id)}`,
+          images: [
+            {
+              url: project.hero.src,
+              width: project.hero.width,
+              height: project.hero.height,
+              alt: project.hero.alt,
+            },
+          ],
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: `${project.title} | Sobreiro Paisagismo`,
+          description: project.summary,
+          images: [project.hero.src],
+        },
+      }
     : { title: "Projeto não encontrado | Sobreiro Paisagismo" };
 }
 

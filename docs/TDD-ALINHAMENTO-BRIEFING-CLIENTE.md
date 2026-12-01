@@ -2,6 +2,12 @@
 
 **Sobreiro Paisagismo · Proposta para revisão · 8 de novembro de 2026**
 
+> Registro do briefing e do plano de implementação, não retrato completo do
+> código atual. Home, Sobre, catálogo e páginas de projeto estão implementados.
+> Para o estado vigente, consulte [PROJECT-CURRENT-STATE.md](PROJECT-CURRENT-STATE.md)
+> e [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Verificações de incorporação e
+> compatibilidade do vídeo que aparecem como pendentes permanecem pendentes.
+
 O site já tem Home, Sobre, catálogo de projetos e páginas de detalhe. Esta proposta atualiza a Home e reaproveita a estrutura da página Sobre para apresentar Jéssica, explicar sua abordagem e oferecer o vídeo na própria página.
 
 ## 1. Requisitos e origem
@@ -84,7 +90,7 @@ A ordem proposta é **hero → perfil → essência → vídeo → contato → r
 | Abertura | H1 “Sobre a Sobreiro Paisagismo” e texto “Projetos de paisagismo e design de interiores, guiados pela escuta e pelo lugar.” A ação “Conheça a Jéssica” leva a `#perfil`. |
 | Perfil | “Prazer, sou Jéssica Sobreiro.” Usar o retrato já escolhido para a Home e a apresentação em primeira pessoa da p. 2, com retrato e texto lado a lado no desktop. |
 | Essência · Como eu projeto | “Cada projeto começa pela escuta.” Usar a narrativa abaixo ao lado da imagem da mão tocando uma folha, referência visual da p. 3 do portfólio. Em telas estreitas, o texto precede a imagem. |
-| Vídeo | “Sobreiro em vídeo”, com poster local, botão de ativação e link direto para o YouTube. |
+| Vídeo | “Como nasce o seu projeto”, com poster local, botão de ativação e link direto para o YouTube. |
 | Contato | Convite “Vamos transformar seu espaço juntos?”, com os canais de WhatsApp e e-mail já usados na rota. |
 
 **Texto proposto para “Como eu projeto”**
@@ -102,9 +108,11 @@ A ordem proposta é **hero → perfil → essência → vídeo → contato → r
 
 Em `app/sobre/aboutContent.ts`, guardar ID, rótulo, poster local e URL externa como conteúdo estático. Compor uma seção semântica em `app/sobre/page.tsx` e isolar a ativação em um Client Component local, por exemplo `AboutVideoPlayer`. O conteúdo editorial da página é renderizado no servidor e fica disponível antes de carregar o player.
 
-**Sobreiro em vídeo**
+**Como nasce o seu projeto**
 
-> Conheça um pouco mais da Sobreiro. Assista aqui mesmo ou abra o vídeo no YouTube.
+> Em pouco mais de dois minutos, eu te mostro como funciona o processo criativo de um projeto 3D: da nossa primeira conversa às imagens realistas, em cinco etapas pensadas para que tudo seja leve para você.
+
+Abaixo do texto e do player, uma lista ordenada (`ol`, rótulo “Etapas do processo criativo”) resume as cinco etapas citadas no vídeo: Pré-briefing, Moodboard, Modelagem, Prévia e aprovação e Finalização. Cada item tem número decorativo, título `h3` e uma frase em primeira pessoa. A lista ocupa uma coluna no celular, duas a partir de 40rem e cinco a partir de 62rem. Transcrição de referência: `docs/TRANSCRICAO-VIDEO-PROCESSO.md`.
 
 | Estado | Experiência |
 | --- | --- |

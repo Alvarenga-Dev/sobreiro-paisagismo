@@ -29,7 +29,6 @@ pnpm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# sdd
-openSpec/
+# OpenSpec planning and archive documents are part of the project history.
 .codex/
 .agents

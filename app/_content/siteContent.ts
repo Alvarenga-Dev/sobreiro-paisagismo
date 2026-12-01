@@ -27,10 +27,11 @@ export interface MobileMenuContent {
   };
 }
 
-const emailAddress = "contato@sobreiro.com.br";
+const emailAddress = "sobreiropaisagismo@gmail.com";
 const emailHref = `mailto:${emailAddress}`;
 const whatsappHref = "https://wa.me/message/CRFBFPI3Y5TJC1";
 const whatsappContact = { status: "configured", href: whatsappHref } as const satisfies ConfiguredContact;
+const companyCnpj = "69.466.342/0001-06";
 const footerDescription =
   "Projetos de paisagismo que conectam natureza, bem-estar e estilo de vida.";
 const footerSocialLinks = [
@@ -116,12 +117,14 @@ export const siteContent = {
   },
   footer: {
     description: footerDescription,
+    cnpj: companyCnpj,
     groups: homeFooterGroups,
     socialLinks: footerSocialLinks,
     legal: footerLegal,
   },
   internalFooter: {
     description: footerDescription,
+    cnpj: companyCnpj,
     groups: internalFooterGroups,
     socialLinks: footerSocialLinks,
     legal: footerLegal,

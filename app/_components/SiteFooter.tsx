@@ -80,16 +80,17 @@ export function LegalBar({ content }: { content: LegalContent }) {
 export interface SiteFooterProps {
   currentPath?: string;
   description: string;
+  cnpj?: string;
   groups: readonly FooterNavGroupData[];
   socialLinks: readonly SocialLink[];
   legal: LegalContent;
 }
 
-export function SiteFooter({ description, groups, socialLinks, legal, currentPath }: SiteFooterProps) {
+export function SiteFooter({ description, cnpj, groups, socialLinks, legal, currentPath }: SiteFooterProps) {
   return (
     <footer className="siteFooter" data-region="footer">
       <div className="siteFooter__grid">
-        <FooterBrand description={description}>
+        <FooterBrand description={description} cnpj={cnpj}>
           <SocialLinks links={socialLinks} />
         </FooterBrand>
         {groups.map((group, index) => (

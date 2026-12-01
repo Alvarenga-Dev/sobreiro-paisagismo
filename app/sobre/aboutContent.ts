@@ -30,10 +30,17 @@ export interface AboutEssenceContent {
   readonly media: AboutMedia;
 }
 
+export interface AboutProcessStep {
+  readonly title: string;
+  readonly description: string;
+}
+
 export interface AboutVideoContent {
   readonly id: string;
   readonly title: string;
   readonly description: string;
+  readonly stepsLabel: string;
+  readonly steps: readonly AboutProcessStep[];
   readonly playerTitle: string;
   readonly watchUrl: string;
   readonly poster: AboutMedia;
@@ -93,9 +100,32 @@ export const aboutContent = {
   } satisfies AboutEssenceContent,
   video: {
     id: "Rvv5bZX8TZs",
-    title: "Sobreiro em vídeo",
-    description: "Conheça um pouco mais da Sobreiro. Assista aqui mesmo ou abra o vídeo no YouTube.",
-    playerTitle: "Vídeo da Sobreiro Paisagismo no YouTube",
+    title: "Como nasce o seu projeto",
+    description: "Em pouco mais de dois minutos, eu te mostro como funciona o processo criativo de um projeto 3D: da nossa primeira conversa às imagens realistas, em cinco etapas pensadas para que tudo seja leve para você.",
+    stepsLabel: "Etapas do processo criativo",
+    steps: [
+      {
+        title: "Pré-briefing",
+        description: "Conversamos sobre suas ideias, conceitos e expectativas para o espaço.",
+      },
+      {
+        title: "Moodboard",
+        description: "Reúno referências visuais que começam a dar forma ao que alinhamos.",
+      },
+      {
+        title: "Modelagem",
+        description: "Desenvolvo o projeto em 3D, e você só precisa aguardar.",
+      },
+      {
+        title: "Prévia e aprovação",
+        description: "Ajustamos juntos até chegar ao resultado que você deseja.",
+      },
+      {
+        title: "Finalização",
+        description: "Refino os detalhes e entrego as imagens realistas e a parte técnica.",
+      },
+    ],
+    playerTitle: "Jéssica Sobreiro explica o processo criativo de um projeto 3D",
     watchUrl: "https://www.youtube.com/watch?v=Rvv5bZX8TZs",
     poster: {
       src: "/images/portfolio/editorial/sobreiro-em-video-poster.webp",

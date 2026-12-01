@@ -546,6 +546,10 @@ projects.map((project, index) => <article key={index}>{project.title}</article>)
 
 # 16. Padrões específicos de Next.js e React
 
+O projeto usa Next.js `16.3.4`. Leia os guias instalados em
+`node_modules/next/dist/docs/` antes de usar APIs do App Router; não aplique
+exemplos de versões anteriores sem conferir a documentação local.
+
 - ✅ Use exports default para `page.tsx` e `layout.tsx`. **[Framework]**
 - ✅ Exporte `metadata` tipado com `Metadata` quando o metadado for estático.
   **[Código atual]**
@@ -687,6 +691,22 @@ function contactLabel(email?: string): string {
 ```
 
 **Referência:** `app/page.tsx`.
+
+## Metadados e descoberta
+
+As rotas principais exportam metadados próprios. O layout resolve `metadataBase`
+com a origem definida por `NEXT_PUBLIC_SITE_URL`, pelo domínio de produção Vercel
+ou pelo host da requisição. Em produção, configure `NEXT_PUBLIC_SITE_URL` para
+estabilizar canonical, Open Graph, Twitter Cards, `robots.txt` e sitemap no
+domínio público oficial.
+
+- `app/robots.ts` permite o rastreamento e publica o endereço do sitemap.
+- `app/sitemap.ts` deriva URLs de `publishedPortfolioProjects`; não adicione
+  drafts nem variantes de query de filtro.
+- Cada página define canonical; filtros de `/projetos` apontam para a listagem.
+- Títulos, descrições e imagens sociais devem corresponder ao conteúdo visível.
+- Confira `docs/PROJECT-CURRENT-STATE.md` para o comportamento atual e
+  `docs/PROJECTS-CONTENT.md` para publicação do catálogo.
 
 ## CSS global atual
 

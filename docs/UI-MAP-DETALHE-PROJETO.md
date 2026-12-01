@@ -1,5 +1,11 @@
 # UI Map — Detalhe de projeto
 
+> Registro de referência visual e decisões. A rota `/projetos/[slug]` está
+> implementada; sua galeria atual é interativa. Este mapa contém análises e
+> contratos de fases anteriores. Para estado e estrutura vigentes, consulte
+> [PROJECT-CURRENT-STATE.md](PROJECT-CURRENT-STATE.md),
+> [PROJECTS-CONTENT.md](PROJECTS-CONTENT.md) e o código da rota.
+
 ## Objetivo
 
 Definir o próximo contrato visual da página `/projetos/[slug]`, com prioridade
@@ -56,9 +62,9 @@ texto indefinidamente.
 - Formulário, agenda, analytics, CMS, API ou persistência.
 - Criação de fatos editoriais, textos ou imagens que não existam no catálogo.
 
-## Estado atual versus alvo
+## Estado registrado no planejamento versus alvo
 
-| Região | Estado atual | Alvo |
+| Região | Estado registrado no planejamento | Alvo |
 | --- | --- | --- |
 | Hero | Imagem full-bleed, breadcrumb, título e divisor botânico; `min-height` chega a `82svh` | Hero mais curto e informativo, com categoria e resumo, mantendo a fotografia como tese da página |
 | Título | Texto integral em branco | Acento oliva opcional e editorialmente definido; nunca inferido por quebra automática |

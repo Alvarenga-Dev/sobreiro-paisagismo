@@ -32,7 +32,7 @@ describe("AboutPage", () => {
     expect(screen.getByRole("heading", { level: 1, name: /sobre a sobreiro paisagismo/i })).toBeVisible();
     expect(screen.getByRole("heading", { level: 2, name: "Prazer, sou Jéssica Sobreiro." })).toBeVisible();
     expect(screen.getByRole("heading", { level: 2, name: "Cada projeto começa pela escuta." })).toBeVisible();
-    expect(screen.getByRole("heading", { level: 2, name: "Sobreiro em vídeo" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 2, name: "Como nasce o seu projeto" })).toBeVisible();
     expect(screen.getByRole("heading", { level: 2, name: /vamos transformar seu espaço/i })).toBeVisible();
   });
 
@@ -88,11 +88,19 @@ describe("AboutPage", () => {
     const user = userEvent.setup();
     render(<AboutPage />);
 
-    const section = screen.getByRole("region", { name: "Sobreiro em vídeo" });
+    const section = screen.getByRole("region", { name: "Como nasce o seu projeto" });
     const video = within(section);
     const fallback = video.getByRole("link", { name: "Assistir no YouTube" });
     const loadButton = video.getByRole("button", { name: "Carregar vídeo" });
-    expect(video.getByText("Conheça um pouco mais da Sobreiro. Assista aqui mesmo ou abra o vídeo no YouTube.")).toBeVisible();
+    expect(video.getByText("Em pouco mais de dois minutos, eu te mostro como funciona o processo criativo de um projeto 3D: da nossa primeira conversa às imagens realistas, em cinco etapas pensadas para que tudo seja leve para você.")).toBeVisible();
+    const steps = within(video.getByRole("list", { name: "Etapas do processo criativo" })).getAllByRole("listitem");
+    expect(steps.map((step) => within(step).getByRole("heading", { level: 3 }).textContent)).toEqual([
+      "Pré-briefing",
+      "Moodboard",
+      "Modelagem",
+      "Prévia e aprovação",
+      "Finalização",
+    ]);
     expect(section.querySelector("img")).toHaveAttribute("src", expect.stringContaining("sobreiro-em-video-poster.webp"));
     expect(section.querySelector("iframe")).toBeNull();
     expect(fallback).toHaveAttribute("href", "https://www.youtube.com/watch?v=Rvv5bZX8TZs");
@@ -101,7 +109,7 @@ describe("AboutPage", () => {
     loadButton.focus();
     await user.keyboard("{Enter}");
 
-    const frame = video.getByTitle("Vídeo da Sobreiro Paisagismo no YouTube");
+    const frame = video.getByTitle("Jéssica Sobreiro explica o processo criativo de um projeto 3D");
     expect(frame).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/Rvv5bZX8TZs?playsinline=1&hl=pt-BR");
     expect(frame).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     expect(frame).toHaveAttribute("allowfullscreen");
@@ -126,7 +134,7 @@ describe("AboutPage", () => {
     );
     expect(within(methods).getByRole("link", { name: /enviar e-mail/i })).toHaveAttribute(
       "href",
-      "mailto:contato@sobreiro.com.br",
+      "mailto:sobreiropaisagismo@gmail.com",
     );
     expect(within(methods).queryByText(/agend/i)).not.toBeInTheDocument();
   });
@@ -183,9 +191,9 @@ describe("ContactMethodCard", () => {
     id: "email",
     icon: "mail",
     title: "Envie um e-mail",
-    detail: "contato@sobreiro.com.br",
-    href: "mailto:contato@sobreiro.com.br",
-    accessibleLabel: "Enviar e-mail para contato@sobreiro.com.br",
+    detail: "sobreiropaisagismo@gmail.com",
+    href: "mailto:sobreiropaisagismo@gmail.com",
+    accessibleLabel: "Enviar e-mail para sobreiropaisagismo@gmail.com",
   } satisfies ContactMethod;
 
   it("renderiza um único link nativo quando o destino está configurado", () => {

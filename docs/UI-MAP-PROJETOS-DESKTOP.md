@@ -1,5 +1,11 @@
 # UI Map — Página Projetos desktop da Sobreiro Paisagismo
 
+> Registro de screenshot e decisões de design. A listagem atual possui nove
+> projetos em sete categorias e filtros por URL. Para estado atual, consulte
+> [PROJECT-CURRENT-STATE.md](PROJECT-CURRENT-STATE.md) e
+> [PROJECTS-CONTENT.md](PROJECTS-CONTENT.md); as quantidades de cards descritas
+> adiante preservam a referência visual original.
+
 ## Objetivo
 
 Transformar o screenshot desktop anexado da página **Projetos** em um contrato
@@ -19,7 +25,7 @@ código atual e os artefatos OpenSpec existentes.
 - Nenhuma instrução operacional foi identificada dentro da imagem.
 - Evidência direta: ordem das regiões, composição desktop, Navbar horizontal,
   hero fotográfico, título e apoio, bloco de categorias, filtro `Todos`
-  selecionado, oito cards, banner de contato e rodapé.
+  selecionado, oito cards na referência, banner de contato e rodapé.
 - Inferência: largura CSS real do viewport, densidade de pixels, breakpoints,
   estados de hover/foco, destinos dos links, comportamento durante scroll,
   filtragem, transições e semântica das setas.
@@ -32,11 +38,12 @@ A rota `/projetos` já existe como Server Component. Hoje ela compõe
 `ProjectsHero → ProjectsCatalog → ContactBanner → SiteFooter`, recebe a Navbar
 global pelo `RootLayout` e deriva categorias e projetos do catálogo versionado.
 
-O screenshot está editorialmente alinhado ao catálogo atual de oito projetos,
+O screenshot está editorialmente alinhado à estrutura do catálogo, mas a imagem
+mostra oito cards e o catálogo atual contém nove projetos.
 mas propõe uma composição desktop diferente da implementação e do OpenSpec
 histórico `build-projects-page`, criado quando existiam seis itens fictícios.
 
-| Aspecto | Estado atual | Alvo observado no screenshot |
+| Aspecto | Estado registrado no planejamento | Alvo observado no screenshot |
 | --- | --- | --- |
 | Propriedade da Navbar | Global e persistente em `app/layout.tsx` | Navbar global flutuante sobre o hero |
 | CTA da Navbar | Oculto enquanto WhatsApp estiver indisponível | Botão `Fale conosco` com ícone de envelope |
@@ -263,7 +270,7 @@ Não alterar a fonte do catálogo sem uma decisão editorial explícita.
 | Frase lateral | `Projetos que cultivam bem-estar.` |
 | Descrição da marca | `Projetos de paisagismo que conectam natureza, bem-estar e estilo de vida.` |
 | Navegação | `Início`, `Sobre`, `Projetos`, `Por que um projeto?`, `Contato` |
-| Contato | `contato@sobreiro.com.br`; `Rio de Janeiro, RJ` |
+| Contato | `sobreiropaisagismo@gmail.com`; Saudades, SC |
 | Redes visíveis | Instagram, Facebook e LinkedIn |
 | Legal | `© 2025 Sobreiro Paisagismo. Todos os direitos reservados.` |
 

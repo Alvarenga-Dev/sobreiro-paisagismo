@@ -11,6 +11,29 @@ import { filterProjects, normalizeCategory, projectFilterHref, type ProjectSearc
 export const metadata: Metadata = {
   title: "Projetos | Sobreiro Paisagismo",
   description: "Explore o portfólio da Sobreiro Paisagismo: projetos residenciais, áreas externas, áreas gourmet, piscinas, varandas e espaços comerciais.",
+  alternates: { canonical: "/projetos" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Sobreiro Paisagismo",
+    title: "Projetos | Sobreiro Paisagismo",
+    description: "Explore o portfólio da Sobreiro Paisagismo: projetos residenciais, áreas externas, áreas gourmet, piscinas, varandas e espaços comerciais.",
+    url: "/projetos",
+    images: [
+      {
+        url: "/images/portfolio/hero.png",
+        width: 2000,
+        height: 1328,
+        alt: "Projetos de paisagismo da Sobreiro Paisagismo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projetos | Sobreiro Paisagismo",
+    description: "Explore o portfólio da Sobreiro Paisagismo: projetos residenciais, áreas externas, áreas gourmet, piscinas, varandas e espaços comerciais.",
+    images: ["/images/portfolio/hero.png"],
+  },
 };
 
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<ProjectSearchParams> }) {

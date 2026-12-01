@@ -1,5 +1,11 @@
 # UI Map — Página 404 da Sobreiro Paisagismo
 
+> Registro de referência visual e decisões. Atualização de estado em 9 de
+> novembro de 2026: a página 404 global está implementada em `app/not-found.tsx`,
+> e a rota de projeto também possui fallback próprio. O código e
+> [PROJECT-CURRENT-STATE.md](PROJECT-CURRENT-STATE.md) descrevem o estado atual;
+> os screenshots e análises abaixo preservam o histórico do desenho.
+
 ## Objetivo
 
 Transformar as referências desktop e mobile anexadas em um contrato visual e
@@ -28,10 +34,9 @@ como instruções executáveis.
 
 ## Relação com o produto e o código atual
 
-O projeto usa Next.js App Router, `SiteFrame`, `SiteHeader` e `SiteFooter` nas
-rotas existentes. Ainda não há `app/not-found.tsx` global. Existe somente uma
-página simples para slugs de projeto inexistentes em
-`app/projetos/[slug]/not-found.tsx`.
+O contrato abaixo foi escrito antes da implementação da página 404. Atualmente,
+`app/not-found.tsx` compõe a resposta global e
+`app/projetos/[slug]/not-found.tsx` apresenta o fallback de projetos.
 
 | Aspecto | Estado atual | Alvo deste mapa |
 | --- | --- | --- |

@@ -1,5 +1,9 @@
 # Portfólio de imagens — Sobreiro Paisagismo
 
+> Estado atualizado em 9 de novembro de 2026: nove projetos publicados em sete
+> categorias, com 55 imagens catalogadas. O estado atual de rotas e SEO está em
+> [`docs/PROJECT-CURRENT-STATE.md`](../../docs/PROJECT-CURRENT-STATE.md).
+
 Esta pasta reúne os catálogos editoriais que alimentam o portfólio do site. Os arquivos visuais ficam em `public/images/portfolio`, a única localização pública e editável dos ativos. Os arquivos foram agrupados por tipo de trabalho, depois por projeto, e receberam nomes descritivos para facilitar a implementação.
 
 ## Estrutura

@@ -1,5 +1,8 @@
 # Conteúdo e mídia de Projetos
 
+> Estado do catálogo em 9 de novembro de 2026. Para o panorama geral de rotas e
+> SEO, consulte [PROJECT-CURRENT-STATE.md](PROJECT-CURRENT-STATE.md).
+
 O conteúdo publicado de `/projetos` vem de [`images/portfolio/catalog.json`](../images/portfolio/catalog.json), por meio do adaptador tipado [`app/_content/portfolioCatalog.ts`](../app/_content/portfolioCatalog.ts). A rota não mantém cópia de títulos, resumos, categorias ou mídias dos projetos.
 
 ## Catálogo atual
@@ -30,18 +33,20 @@ não participa dessa decisão.
 
 ## Publicação dos detalhes
 
-Os oito projetos iniciais foram aprovados para exibição em setembro de 2026.
-Na revisão do catálogo, a antiga `residencia-piscina-area-gourmet` foi retirada.
-Seu slug retorna 404. Os dois projetos adicionados nesta revisão têm detalhe
-publicado com narrativa e mídia do acervo compartilhado.
+O catálogo atual mantém nove detalhes publicados. A ficha antiga
+`residencia-piscina-area-gourmet` foi substituída por
+`residencia-jardim-e-piscina`; o slug antigo não é redirecionado e retorna 404.
+Oito era a quantidade de projetos aprovada numa revisão anterior, não o total
+atual.
 
 | Slug | Mídia |
 | --- | --- |
 | `residencia-jardim-e-piscina` | Vista aérea no hero e cinco imagens na galeria |
 | `suite-com-painel-iluminado` | Vista ampla no hero e quatro imagens na galeria |
 
-Os nove cards do catálogo apontam para seus slugs. A narrativa das novas fichas
-se limita aos elementos visíveis nas imagens. [Acervo compartilhado](https://drive.google.com/drive/folders/1ijbckYQ73wFUqTNwxOKbCgTwrPw7wqzD)
+Os nove cards do catálogo apontam para seus slugs publicados. A narrativa das
+fichas se limita aos elementos confirmáveis nas imagens e aos textos editoriais
+registrados no catálogo. [Acervo compartilhado](https://drive.google.com/drive/folders/1ijbckYQ73wFUqTNwxOKbCgTwrPw7wqzD)
 
 ## Destaques da Home
 
@@ -61,9 +66,19 @@ O arquivo de destaques referencia os projetos e pode definir título e capa para
 - Confirmar, quando disponível, frase, hero específico e soluções aplicadas para
   cada projeto; ausência de confirmação implica omissão, não despublicação.
 
+## Descoberta e indexação
+
+O sitemap é gerado por `app/sitemap.ts` a partir das rotas principais e dos
+projetos com `detailPublication: "published"`. Projetos em rascunho e URLs de
+filtro (`?categoria=...`) ficam fora. O canonical da listagem aponta para
+`/projetos`, independentemente do filtro. Ao adicionar um projeto publicado, o
+sitemap passa a incluí-lo sem edição manual. A origem das URLs vem de
+`NEXT_PUBLIC_SITE_URL`, do domínio de produção Vercel ou do host da requisição;
+em produção, configure a URL canônica explícita.
+
 ## Validação do detalhe — 09/09/2026
 
-A inspeção local usou temporariamente fixtures editoriais equivalentes a um
+A inspeção local de 9 de setembro de 2026 usou temporariamente fixtures editoriais equivalentes a um
 projeto com 15 imagens e outro com 4 imagens. Em 320, 640, 863 e 1440 px, as duas composições mantiveram
 um único `h1`, todas as imagens, ordem DOM, alts e ausência de controles na
 galeria. A grade empilhou abaixo de 48rem e formou panorama + alta + duas baixas

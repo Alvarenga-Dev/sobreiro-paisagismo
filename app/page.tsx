@@ -12,6 +12,29 @@ import { homeContent } from "./_home/homeContent";
 export const metadata: Metadata = {
   title: "Sobreiro Paisagismo | Paisagismo e Design de Interiores",
   description: "Conheça os projetos de Jéssica Sobreiro para jardins, áreas externas e interiores. Veja quando uma consultoria em paisagismo pode ajudar e converse sobre seu espaço.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Sobreiro Paisagismo",
+    title: "Sobreiro Paisagismo | Paisagismo e Design de Interiores",
+    description: "Conheça os projetos de Jéssica Sobreiro para jardins, áreas externas e interiores. Veja quando uma consultoria em paisagismo pode ajudar e converse sobre seu espaço.",
+    url: "/",
+    images: [
+      {
+        url: "/images/portfolio/hero.png",
+        width: 2000,
+        height: 1328,
+        alt: "Projeto de paisagismo da Sobreiro Paisagismo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sobreiro Paisagismo | Paisagismo e Design de Interiores",
+    description: "Conheça os projetos de Jéssica Sobreiro para jardins, áreas externas e interiores. Veja quando uma consultoria em paisagismo pode ajudar e converse sobre seu espaço.",
+    images: ["/images/portfolio/hero.png"],
+  },
 };
 
 export default function HomePage() {
@@ -21,6 +44,7 @@ export default function HomePage() {
       footer={
         <SiteFooter
           description={homeContent.footer.description}
+          cnpj={homeContent.footer.cnpj}
           groups={homeContent.footer.groups}
           socialLinks={homeContent.footer.socialLinks}
           legal={homeContent.footer.legal}
