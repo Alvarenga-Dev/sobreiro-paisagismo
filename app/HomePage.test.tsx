@@ -151,9 +151,9 @@ describe("HomePage", () => {
       "href",
       "https://wa.me/message/CRFBFPI3Y5TJC1",
     );
-    expect(screen.getAllByRole("link", { name: "contato@sobreiro.com.br" })[0]).toHaveAttribute(
+    expect(screen.getAllByRole("link", { name: "sobreiropaisagismo@gmail.com" })[0]).toHaveAttribute(
       "href",
-      "mailto:contato@sobreiro.com.br",
+      "mailto:sobreiropaisagismo@gmail.com",
     );
   });
 });

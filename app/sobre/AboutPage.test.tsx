@@ -126,7 +126,7 @@ describe("AboutPage", () => {
     );
     expect(within(methods).getByRole("link", { name: /enviar e-mail/i })).toHaveAttribute(
       "href",
-      "mailto:contato@sobreiro.com.br",
+      "mailto:sobreiropaisagismo@gmail.com",
     );
     expect(within(methods).queryByText(/agend/i)).not.toBeInTheDocument();
   });
@@ -183,9 +183,9 @@ describe("ContactMethodCard", () => {
     id: "email",
     icon: "mail",
     title: "Envie um e-mail",
-    detail: "contato@sobreiro.com.br",
-    href: "mailto:contato@sobreiro.com.br",
-    accessibleLabel: "Enviar e-mail para contato@sobreiro.com.br",
+    detail: "sobreiropaisagismo@gmail.com",
+    href: "mailto:sobreiropaisagismo@gmail.com",
+    accessibleLabel: "Enviar e-mail para sobreiropaisagismo@gmail.com",
   } satisfies ContactMethod;
 
   it("renderiza um único link nativo quando o destino está configurado", () => {

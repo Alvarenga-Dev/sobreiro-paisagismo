@@ -27,7 +27,7 @@ export interface MobileMenuContent {
   };
 }
 
-const emailAddress = "contato@sobreiro.com.br";
+const emailAddress = "sobreiropaisagismo@gmail.com";
 const emailHref = `mailto:${emailAddress}`;
 const whatsappHref = "https://wa.me/message/CRFBFPI3Y5TJC1";
 const whatsappContact = { status: "configured", href: whatsappHref } as const satisfies ConfiguredContact;
