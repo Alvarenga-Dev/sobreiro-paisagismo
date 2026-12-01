@@ -2,7 +2,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { usePathname, useRouter } from "next/navigation";
-import type { MouseEvent } from "react";
+import { startTransition, type MouseEvent } from "react";
 import { RouteTransition } from "./RouteTransition";
 
 const push = jest.fn();
@@ -54,14 +54,8 @@ describe("RouteTransition", () => {
     await user.click(screen.getByRole("link", { name: "Sobre no header" }));
     expect(header).toBeInTheDocument();
     expect(header).not.toHaveClass("routeViewport--leaving");
-    expect(viewport).toHaveClass("routeViewport--leaving");
-    expect(viewport).toHaveAttribute("inert");
-    expect(viewport).toHaveAttribute("aria-hidden", "true");
-    expect(push).not.toHaveBeenCalled();
-
-    act(() => jest.advanceTimersByTime(260));
     expect(push).toHaveBeenCalledWith("/sobre");
-    expect(viewport).toHaveClass("routeViewport--leaving");
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
 
     jest.mocked(usePathname).mockReturnValue("/sobre");
     rerender(
@@ -78,6 +72,30 @@ describe("RouteTransition", () => {
     expect(viewport).toHaveClass("routeViewport--visible");
     expect(viewport).not.toHaveAttribute("inert");
     expect(screen.getByRole("main")).toHaveFocus();
+  });
+
+  it("exibe o status durante uma navegação lenta e o limpa quando a espera acaba", async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const { promise, resolve } = Promise.withResolvers<void>();
+    push.mockImplementationOnce(() => startTransition(() => promise));
+    const { container } = renderTransition();
+    const viewport = container.querySelector("[data-region='route-viewport']");
+    const status = screen.getByRole("status");
+
+    await user.click(screen.getByRole("link", { name: "Sobre no header" }));
+    expect(push).toHaveBeenCalledWith("/sobre");
+    expect(status).toBeEmptyDOMElement();
+    expect(viewport).toHaveClass("routeViewport--leaving");
+    expect(viewport).toHaveAttribute("inert");
+    expect(viewport).toHaveAttribute("aria-hidden", "true");
+
+    act(() => jest.advanceTimersByTime(120));
+    expect(status).toHaveTextContent("Carregando página…");
+    expect(screen.getByRole("link", { name: "Sobre no header" })).toBeEnabled();
+
+    await act(async () => resolve());
+    expect(status).toBeEmptyDOMElement();
+    expect(viewport).not.toHaveAttribute("inert");
   });
 
   it("não interfere em hash, query string ou destino atual", async () => {
@@ -117,7 +135,7 @@ describe("RouteTransition", () => {
     expect(push).not.toHaveBeenCalled();
   });
 
-  it("faz a última navegação rápida válida prevalecer e substitui o timer", async () => {
+  it("encaminha imediatamente cada navegação rápida válida ao roteador", async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     render(
       <RouteTransition
@@ -134,11 +152,7 @@ describe("RouteTransition", () => {
 
     await user.click(screen.getByRole("link", { name: "Sobre" }));
     await user.click(screen.getByRole("link", { name: "Projetos" }));
-    act(() => jest.advanceTimersByTime(259));
-    expect(push).not.toHaveBeenCalled();
-    act(() => jest.advanceTimersByTime(1));
-    expect(push).toHaveBeenCalledTimes(1);
-    expect(push).toHaveBeenCalledWith("/projetos");
+    expect(push.mock.calls).toEqual([["/sobre"], ["/projetos"]]);
   });
 
   it("navega imediatamente com movimento reduzido e limpa timers no unmount", async () => {
@@ -167,7 +181,6 @@ describe("RouteTransition", () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     const { container, rerender } = renderTransition();
     await user.click(screen.getByRole("link", { name: "Sobre no header" }));
-    act(() => jest.advanceTimersByTime(260));
 
     jest.mocked(usePathname).mockReturnValue("/sobre");
     rerender(

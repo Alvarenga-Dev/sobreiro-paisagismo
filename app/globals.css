@@ -127,10 +127,6 @@ body {
     transform var(--route-transition-motion) var(--ease-standard);
 }
 
-.routeViewport--initial {
-  animation: site-entry 720ms var(--ease-standard) both;
-}
-
 .routeViewport--leaving {
   pointer-events: none;
   opacity: 0;
@@ -141,23 +137,43 @@ body {
   animation: route-content-enter var(--route-transition-motion) var(--ease-standard) both;
 }
 
+.routeLoading {
+  position: fixed;
+  z-index: calc(var(--navbar-layer) - 1);
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-sm);
+  padding-block-start: var(--navbar-clearance);
+  background: var(--color-surface-dark-primary);
+  color: var(--color-text-on-dark);
+}
+
+.routeLoading::before {
+  content: "";
+  inline-size: var(--size-icon-lg);
+  block-size: var(--size-icon-lg);
+  border: 2px solid var(--color-border-on-dark);
+  border-block-start-color: var(--color-text-accent-on-dark);
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .routeLoading::before {
+    animation: route-loading-spin 900ms linear infinite;
+  }
+}
+
+@keyframes route-loading-spin {
+  to { transform: rotate(1turn); }
+}
+
 @keyframes route-content-enter {
   from {
     opacity: 0;
     transform: translateY(0.5rem);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes site-entry {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-
   to {
     opacity: 1;
     transform: translateY(0);

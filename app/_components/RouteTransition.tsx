@@ -9,9 +9,11 @@ import {
   useEffect,
   useRef,
   useState,
+  useTransition,
 } from "react";
 
 const transitionDuration = 260;
+const loadingDelay = 120;
 
 type TransitionPhase = "visible" | "leaving" | "entering";
 
@@ -32,14 +34,16 @@ function prefersReducedMotion() {
 export function RouteTransition({ children, header }: RouteTransitionProps) {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
-  const [isInitialRender, setIsInitialRender] = useState(true);
+  const [isPending, startNavigation] = useTransition();
+  const [showLoading, setShowLoading] = useState(false);
   const [transition, setTransition] = useState<TransitionState>({ pathname, phase: "visible" });
   const observedPathnameRef = useRef(pathname);
   const controlledNavigationRef = useRef(false);
-  const navigationTimerRef = useRef<number | null>(null);
   const enterTimerRef = useRef<number | null>(null);
   const focusFrameRef = useRef<number | null>(null);
   const phase: TransitionPhase = transition.pathname === pathname ? transition.phase : "entering";
+
+  if (!isPending && showLoading) setShowLoading(false);
 
   const clearTimer = useCallback((timer: RefObject<number | null>) => {
     if (timer.current !== null) window.clearTimeout(timer.current);
@@ -55,16 +59,15 @@ export function RouteTransition({ children, header }: RouteTransitionProps) {
   }, []);
 
   useEffect(() => {
-    const initialRenderTimer = window.setTimeout(() => setIsInitialRender(false), 760);
-
-    return () => window.clearTimeout(initialRenderTimer);
-  }, []);
+    if (!isPending) return;
+    const timer = window.setTimeout(() => setShowLoading(true), loadingDelay);
+    return () => window.clearTimeout(timer);
+  }, [isPending]);
 
   useEffect(() => {
     if (observedPathnameRef.current === pathname) return;
 
     observedPathnameRef.current = pathname;
-    clearTimer(navigationTimerRef);
     const shouldFocusMain = controlledNavigationRef.current;
     controlledNavigationRef.current = false;
     clearTimer(enterTimerRef);
@@ -79,7 +82,6 @@ export function RouteTransition({ children, header }: RouteTransitionProps) {
   }, [clearTimer, focusCurrentMain, pathname]);
 
   useEffect(() => () => {
-    clearTimer(navigationTimerRef);
     clearTimer(enterTimerRef);
     if (focusFrameRef.current !== null) window.cancelAnimationFrame(focusFrameRef.current);
   }, [clearTimer]);
@@ -103,38 +105,23 @@ export function RouteTransition({ children, header }: RouteTransitionProps) {
     ) return;
 
     const destination = new URL(anchor.href, window.location.href);
-    if (destination.origin !== window.location.origin) return;
-
-    if (destination.pathname === pathname) {
-      if (phase === "leaving") {
-        clearTimer(navigationTimerRef);
-        controlledNavigationRef.current = false;
-        setTransition({ pathname, phase: "visible" });
-      }
-      return;
-    }
+    if (destination.origin !== window.location.origin || destination.pathname === pathname) return;
 
     event.preventDefault();
     const href = `${destination.pathname}${destination.search}${destination.hash}`;
     controlledNavigationRef.current = true;
     clearTimer(enterTimerRef);
 
-    if (prefersReducedMotion()) {
-      clearTimer(navigationTimerRef);
-      setTransition({ pathname, phase: "visible" });
-      router.push(href);
-      return;
-    }
+    if (!prefersReducedMotion()) setTransition({ pathname, phase: "leaving" });
 
-    setTransition({ pathname, phase: "leaving" });
-    clearTimer(navigationTimerRef);
-    navigationTimerRef.current = window.setTimeout(() => {
-      navigationTimerRef.current = null;
+    startNavigation(() => {
       router.push(href);
-    }, transitionDuration);
+      setTransition({ pathname, phase: "visible" });
+    });
   };
 
-  const routeIsHidden = phase !== "visible";
+  const loading = isPending && showLoading;
+  const routeIsHidden = phase !== "visible" || loading;
 
   return (
     <div className="siteShell" data-region="site-shell" onClickCapture={handleNavigation}>
@@ -142,8 +129,11 @@ export function RouteTransition({ children, header }: RouteTransitionProps) {
         Ir para o conteúdo principal
       </a>
       {header}
+      <div role="status">
+        {loading && <div className="routeLoading">Carregando página…</div>}
+      </div>
       <div
-        className={`routeViewport routeViewport--${phase}${isInitialRender ? " routeViewport--initial" : ""}`}
+        className={`routeViewport routeViewport--${phase}`}
         data-region="route-viewport"
         data-phase={phase}
         inert={routeIsHidden}
