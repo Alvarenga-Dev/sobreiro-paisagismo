@@ -1116,6 +1116,73 @@ ol {
   color: var(--color-text-on-light-raised);
 }
 
+.processSteps {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+  padding-top: var(--space-xl);
+  border-top: var(--border-hairline) solid var(--color-border-on-light);
+  list-style: none;
+}
+
+.processSteps__item {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  column-gap: var(--space-sm);
+  row-gap: 0.25rem;
+  align-content: start;
+}
+
+.processSteps__number {
+  grid-row: span 2;
+  color: var(--color-text-accent-on-light);
+  font-family: var(--font-display);
+  font-size: var(--font-size-title);
+  font-style: italic;
+  font-variant-numeric: lining-nums;
+  line-height: 1.1;
+}
+
+.processSteps__title {
+  color: var(--color-text-on-light);
+  font-family: var(--font-utility);
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.processSteps__description {
+  max-width: 34ch;
+  color: var(--color-text-on-light-raised);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@media (min-width: 40rem) {
+  .processSteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-xl);
+  }
+}
+
+@media (min-width: 62rem) {
+  .processSteps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .processSteps__item {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-xs);
+  }
+
+  .processSteps__number {
+    grid-row: auto;
+  }
+}
+
 .aboutVideoPlayer {
   position: relative;
   display: grid;

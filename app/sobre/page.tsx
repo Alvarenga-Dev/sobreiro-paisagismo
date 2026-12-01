@@ -62,6 +62,17 @@ export default function AboutPage() {
               Assistir no YouTube <span aria-hidden="true">↗</span>
             </a>
           </div>
+          <ol className="processSteps" aria-label={video.stepsLabel}>
+            {video.steps.map((step, index) => (
+              <li className="processSteps__item" key={step.title}>
+                <span className="processSteps__number" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="processSteps__title">{step.title}</h3>
+                <p className="processSteps__description">{step.description}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
       <ContactMethodsSection content={aboutContent.contact} />
