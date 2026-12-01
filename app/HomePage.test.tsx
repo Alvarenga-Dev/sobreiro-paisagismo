@@ -155,5 +155,8 @@ describe("HomePage", () => {
       "href",
       "mailto:sobreiropaisagismo@gmail.com",
     );
+    expect(within(screen.getByRole("contentinfo")).getByText("69.466.342/0001-06", { exact: false })).toHaveTextContent(
+      "CNPJ 69.466.342/0001-06",
+    );
   });
 });

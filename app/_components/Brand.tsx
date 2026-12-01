@@ -95,14 +95,20 @@ export function BrandLockup({
 
 export interface FooterBrandProps {
   description: string;
+  cnpj?: string;
   children?: ReactNode;
 }
 
-export function FooterBrand({ description, children }: FooterBrandProps) {
+export function FooterBrand({ description, cnpj, children }: FooterBrandProps) {
   return (
     <div className="footerBrand">
       <BrandLockup emblem="flower" />
       <p>{description}</p>
+      {cnpj ? (
+        <p className="footerBrand__registration">
+          <abbr title="Cadastro Nacional da Pessoa Jurídica">CNPJ</abbr> {cnpj}
+        </p>
+      ) : null}
       {children}
     </div>
   );

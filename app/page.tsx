@@ -44,6 +44,7 @@ export default function HomePage() {
       footer={
         <SiteFooter
           description={homeContent.footer.description}
+          cnpj={homeContent.footer.cnpj}
           groups={homeContent.footer.groups}
           socialLinks={homeContent.footer.socialLinks}
           legal={homeContent.footer.legal}

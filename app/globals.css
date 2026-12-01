@@ -1941,6 +1941,27 @@ ol {
   text-wrap: pretty;
 }
 
+.footerBrand > .footerBrand__registration {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin-top: calc(var(--space-md) * -0.5);
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.footerBrand__registration abbr {
+  color: var(--color-text-accent-on-dark);
+  font-family: var(--font-utility);
+  font-size: var(--font-size-eyebrow);
+  font-weight: 800;
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-decoration: none;
+}
+
 .footerNavGroup {
   min-width: 0;
 }
