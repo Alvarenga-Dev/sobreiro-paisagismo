@@ -54,6 +54,7 @@
   --navbar-layer: 10;
   --navbar-indicator-motion: 220ms;
   --route-transition-motion: 260ms;
+  --hero-min-height: clamp(34rem, 52vw, 47rem);
 
   --width-content: 76rem;
   --width-reading: 39rem;
@@ -947,7 +948,7 @@ ol {
 
 .aboutHero {
   display: grid;
-  min-height: clamp(28rem, 42vw, 41rem);
+  min-height: var(--hero-min-height);
   align-items: center;
   isolation: isolate;
   background: var(--color-surface-dark-primary);
@@ -1273,7 +1274,7 @@ ol {
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: clamp(34rem, 52vw, 47rem);
+  min-height: var(--hero-min-height);
   align-items: center;
   padding-block: var(--navbar-clearance) var(--space-2xl);
   overflow: hidden;
@@ -2320,9 +2321,9 @@ ol {
   background: var(--color-surface-deep);
   color: var(--color-text-on-dark);
   display: grid;
-  min-height: min(45rem, 86svh);
+  min-height: var(--hero-min-height);
   align-items: end;
-  padding-top: calc(var(--navbar-clearance) + var(--space-xl));
+  padding-top: var(--navbar-clearance);
   padding-bottom: var(--space-2xl);
 }
 .projectsHero__image { object-fit: cover; z-index: -2; }
@@ -2335,7 +2336,7 @@ ol {
     linear-gradient(180deg, color-mix(in srgb, var(--color-surface-deep) 78%, transparent) 0%, transparent 42%, color-mix(in srgb, var(--color-surface-deep) 76%, transparent) 100%),
     linear-gradient(90deg, color-mix(in srgb, var(--color-surface-deep) 94%, transparent) 0%, color-mix(in srgb, var(--color-surface-deep) 48%, transparent) 58%, transparent 100%);
 }
-.projectsHero__inner { display: grid; gap: var(--space-xl); }
+.projectsHero__inner { display: grid; gap: var(--space-md); }
 .projectsHero__introduction { display: grid; gap: var(--space-md); }
 .projectsHero__eyebrow,
 .projectsCatalog .sectionHeading__eyebrow,
@@ -2457,6 +2458,8 @@ ol {
 .projectsContactBanner__unavailable { color: var(--color-text-on-dark-muted); }
 
 @media (min-width: 48rem) {
+  .projectsHero__inner { grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.36fr); align-items: end; gap: var(--space-xl); }
+  .projectsHero__statement { justify-self: end; text-align: right; }
   .projectsCatalog__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projectCard--split .projectCard__body,
   .projectCard--split .projectCard__link { grid-template-columns: 42% minmax(0, 1fr); grid-template-rows: auto; }
@@ -2465,8 +2468,6 @@ ol {
 }
 
 @media (min-width: 56rem) {
-  .projectsHero__inner { grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.36fr); align-items: end; }
-  .projectsHero__statement { justify-self: end; text-align: right; }
   .projectsCatalog__introduction { grid-template-columns: minmax(0, 1fr) minmax(10rem, 0.3fr); align-items: end; }
   .projectsCatalog__note { justify-self: end; text-align: right; }
   .projectsContactBanner__inner { grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.38fr); align-items: end; }
