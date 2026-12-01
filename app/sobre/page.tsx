@@ -14,6 +14,29 @@ export const metadata: Metadata = {
   title: "Sobre | Sobreiro Paisagismo",
   description:
     "Conheça Jéssica Sobreiro e sua abordagem para projetos de paisagismo e design de interiores.",
+  alternates: { canonical: "/sobre" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Sobreiro Paisagismo",
+    title: "Sobre | Sobreiro Paisagismo",
+    description:
+      "Conheça Jéssica Sobreiro e sua abordagem para projetos de paisagismo e design de interiores.",
+    url: "/sobre",
+    images: [
+      {
+        url: "/images/portfolio/editorial/jessica-sobreiro-retrato.webp",
+        alt: "Jéssica Sobreiro, paisagista",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sobre | Sobreiro Paisagismo",
+    description:
+      "Conheça Jéssica Sobreiro e sua abordagem para projetos de paisagismo e design de interiores.",
+    images: ["/images/portfolio/editorial/jessica-sobreiro-retrato.webp"],
+  },
 };
 
 export default function AboutPage() {

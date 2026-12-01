@@ -107,13 +107,15 @@ describe("detalhe de projeto", () => {
     ]);
     expect(await generateMetadata({ params: Promise.resolve({ slug: "jardim-vertical-residencial" }) }))
       .toMatchObject({ title: "Jardins verticais | Sobreiro Paisagismo" });
-    expect(await generateMetadata({ params: Promise.resolve({ slug: portfolioProjects[0].id }) })).toEqual({
+    expect(await generateMetadata({ params: Promise.resolve({ slug: portfolioProjects[0].id }) })).toMatchObject({
       title: `${portfolioProjects[0].title} | Sobreiro Paisagismo`,
       description: portfolioProjects[0].summary,
+      alternates: { canonical: `/projetos/${portfolioProjects[0].id}` },
     });
-    expect(projectDetailMetadata(publishedProject)).toEqual({
+    expect(projectDetailMetadata(publishedProject)).toMatchObject({
       title: `${publishedProject.title} | Sobreiro Paisagismo`,
       description: publishedProject.summary,
+      alternates: { canonical: `/projetos/${publishedProject.id}` },
     });
   });
 
